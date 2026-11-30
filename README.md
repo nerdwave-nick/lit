@@ -86,6 +86,8 @@ Codex uses `$skill`.
 - **`lit`:** the command-line client for `lit-server`, with terminal, Markdown and JSON
   output for agents and scripts. `lit tui`, or bare `lit` on a terminal, starts
   the TUI.
+- **`lit-mcp`:** a stdio MCP server for agents whose tools run `lit`; see
+  [MCP server](docs/mcp.md).
 - **`internal/workflow-skills/`:** the canonical skill sources, embedded in `lit`
   and installed into Codex and Claude by `lit setup-workflows`.
 

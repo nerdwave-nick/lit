@@ -1,7 +1,7 @@
 # Building and installing lit
 
 The service supports Linux amd64/arm64 and macOS amd64/arm64 with local filesystem
-storage. The clients, `lit` and the terminal UI `lit-tui`, support Linux amd64/arm64,
+storage. The clients, `lit`, the terminal UI `lit-tui` and the MCP server `lit-mcp`, support Linux amd64/arm64,
 macOS amd64/arm64, and Windows amd64. Linux and macOS behavior
 is tested; cross-compilation does not demonstrate native Windows behavior.
 Python is not required to build, install, or run the binaries and workflow skills.
@@ -11,11 +11,11 @@ Python is not required to build, install, or run the binaries and workflow skill
 Install Go matching `go.mod` (1.27 or later). From the repository root:
 
 ```sh
-go build -o ./bin/ ./cmd/lit-server ./cmd/lit ./cmd/lit-tui  # Linux, macOS: create all three executables
-go install ./cmd/lit-server ./cmd/lit ./cmd/lit-tui         # Linux, macOS: install checkout versions
+go build -o ./bin/ ./cmd/lit-server ./cmd/lit ./cmd/lit-tui ./cmd/lit-mcp  # Linux, macOS: create all four executables
+go install ./cmd/lit-server ./cmd/lit ./cmd/lit-tui ./cmd/lit-mcp         # Linux, macOS: install checkout versions
 ```
 
-On Windows, build/install only `./cmd/lit` and `./cmd/lit-tui`. Install
+On Windows, build/install only `./cmd/lit`, `./cmd/lit-tui` and `./cmd/lit-mcp`. Install
 `lit-tui` into the same directory as `lit` (as `go install` does); see
 [Terminal UI](#terminal-ui). Separate commands such as `go build ./cmd/lit` also
 work and leave the executable in the current directory.
@@ -29,6 +29,7 @@ checkout uses an explicit version query:
 ```sh
 go install github.com/nerdwave-nick/lit/cmd/lit@latest
 go install github.com/nerdwave-nick/lit/cmd/lit-tui@latest
+go install github.com/nerdwave-nick/lit/cmd/lit-mcp@latest  # MCP server for agents, see mcp.md
 # Linux or macOS service, if needed:
 go install github.com/nerdwave-nick/lit/cmd/lit-server@latest
 ```
@@ -355,9 +356,9 @@ printed on stderr.
 
 ## Release archives
 
-CI cross-builds fourteen binaries across five targets: Linux and macOS amd64/arm64
-archives contain `lit-server`, `lit` and `lit-tui`; the Windows amd64 archive
-contains `lit.exe` and `lit-tui.exe`. All archives contain `INSTALL.md`; Linux
+CI cross-builds nineteen binaries across five targets: Linux and macOS amd64/arm64
+archives contain `lit-server`, `lit`, `lit-tui` and `lit-mcp`; the Windows amd64 archive
+contains `lit.exe`, `lit-tui.exe` and `lit-mcp.exe`. All archives contain `INSTALL.md`; Linux
 archives also contain the optional `lit.service.in` template and `lit.socket` unit. Skills are embedded
 in the client, so no separate installer or Python program is included.
 
@@ -366,7 +367,7 @@ Pull requests run Go race tests and vet on Linux and macOS, and cross-builds. Ve
 and `SHA256SUMS` as GitHub Actions artifacts. CI uses ordinary Go commands and
 shell archive utilities; it does not create GitHub Releases. Publishing remains
 an explicit separate action. CI embeds the release identifier in `lit-server --version`,
-`lit version` and `lit-tui --version`. Without that override, the binaries report
+`lit version`, `lit-tui --version` and `lit-mcp --version`. Without that override, the binaries report
 the module version Go recorded: the tag for `go install …@v0.7.1`, a
 pseudo-version or VCS-derived version (for example `v0.7.1+dirty`) for a build
 from a git checkout, and `dev` when Go recorded none.
