@@ -59,7 +59,10 @@ Calls of one runtime run one at a time, since its association takes a lock.
   server with `--host codex`.
 
 The runtime is the call's `runtime_id`, else Codex's `_meta.sessionId`, else
-`--runtime-id`, else `CLAUDE_CODE_SESSION_ID`. Without a host (`--host none`, or
+`--runtime-id`, else `CLAUDE_CODE_SESSION_ID`. Claude Code's subagents share their
+conversation's server and environment, so their calls run as the conversation's
+session unless they pass `runtime_id`: a subagent registered with
+`lit workflow-session … subagent` passes its own runtime ID on every call. Without a host (`--host none`, or
 neither flag nor Claude environment), calls run as plain `lit` commands with the
 server's environment: `LIT_SESSION` and `LIT_ENDPOINT`, or `--session` in `args`.
 Their output format is `--format` (default `markdown`, which keeps full text);

@@ -12,6 +12,11 @@ initially hosted locally and designed to support a remote host later.
 The command-line client through which people and coding agents interact with lit-server.
 _Avoid_: issue-tracker (when referring to this client)
 
+**lit-mcp**:
+The stdio MCP server that offers lit's command groups to agents as tools and runs
+lit for every call, as the calling agent runtime's session when it knows the host.
+It holds no tracker state of its own.
+
 **Client ID**:
 The identity issued by lit-server for a logical working session, reused across its CLI
 invocations and associated with its claims, editing windows, and retained state.
