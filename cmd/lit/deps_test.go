@@ -39,7 +39,7 @@ func TestOnlyLitTUILinksTheCharmStack(t *testing.T) {
 		t.Skip("go command unavailable")
 	}
 	for _, goos := range []string{"linux", "darwin", "windows"} {
-		for _, pkg := range []string{"../lit", "../lit-server"} {
+		for _, pkg := range []string{"../lit", "../lit-server", "../lit-mcp"} {
 			if pkg == "../lit-server" && goos != "linux" {
 				continue
 			}

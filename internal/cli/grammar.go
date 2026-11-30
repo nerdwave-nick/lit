@@ -289,3 +289,7 @@ func hookCommand() *nwcli.Command {
 	g.Flags, g.Without = flags("host"), strings.Fields(globals)
 	return g
 }
+
+// Grammar returns lit's documented command tree. Callers must not modify it;
+// lit-mcp reads it to describe its tools.
+func Grammar() *nwcli.Command { return grammar }
