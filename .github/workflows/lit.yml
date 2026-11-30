@@ -20,7 +20,7 @@ jobs:
         env:
           NWCLI_REQUIRE_SHELLS: "1" # completion scripts are tested in real bash, zsh and fish
       - run: go vet ./...
-      - run: go build -o ./bin/ ./cmd/lit-server ./cmd/lit ./cmd/lit-tui
+      - run: go build -o ./bin/ ./cmd/lit-server ./cmd/lit ./cmd/lit-tui ./cmd/lit-mcp
   macos-tests:
     runs-on: macos-latest
     steps:
@@ -31,7 +31,7 @@ jobs:
           cache: false
       - run: go test -count=1 -race ./...
       - run: go vet ./...
-      - run: go build -o ./bin/ ./cmd/lit-server ./cmd/lit ./cmd/lit-tui
+      - run: go build -o ./bin/ ./cmd/lit-server ./cmd/lit ./cmd/lit-tui ./cmd/lit-mcp
   cross-build:
     runs-on: ubuntu-latest
     strategy:
@@ -48,7 +48,7 @@ jobs:
           TARGET: ${{ matrix.target }}
         run: |
           export GOOS="${TARGET%/*}" GOARCH="${TARGET#*/}" CGO_ENABLED=0
-          go build -trimpath -o ./bin/ ./cmd/lit ./cmd/lit-tui
+          go build -trimpath -o ./bin/ ./cmd/lit ./cmd/lit-tui ./cmd/lit-mcp
           if [[ "$GOOS" == linux || "$GOOS" == darwin ]]; then
             go build -trimpath -o ./bin/ ./cmd/lit-server
           fi
@@ -73,7 +73,7 @@ jobs:
             export GOOS="${target%/*}" GOARCH="${target#*/}" CGO_ENABLED=0
             destination="dist/${GOOS}-${GOARCH}"
             mkdir "$destination"
-            go build -trimpath -ldflags "-X github.com/nerdwave-nick/lit/internal/protocol.ReleaseVersion=$RELEASE_VERSION" -o "$destination/" ./cmd/lit ./cmd/lit-tui
+            go build -trimpath -ldflags "-X github.com/nerdwave-nick/lit/internal/protocol.ReleaseVersion=$RELEASE_VERSION" -o "$destination/" ./cmd/lit ./cmd/lit-tui ./cmd/lit-mcp
             cp docs/installation.md "$destination/INSTALL.md"
             if [[ "$GOOS" == linux || "$GOOS" == darwin ]]; then
               go build -trimpath -ldflags "-X github.com/nerdwave-nick/lit/internal/protocol.ReleaseVersion=$RELEASE_VERSION" -o "$destination/" ./cmd/lit-server
@@ -84,11 +84,11 @@ jobs:
             fi
             archive="lit-${RELEASE_VERSION}-${GOOS}-${GOARCH}"
             if [[ "$GOOS" == windows ]]; then
-              (cd "$destination" && zip "../$archive.zip" lit.exe lit-tui.exe INSTALL.md)
+              (cd "$destination" && zip "../$archive.zip" lit.exe lit-tui.exe lit-mcp.exe INSTALL.md)
             elif [[ "$GOOS" == linux ]]; then
-              tar -czf "dist/$archive.tar.gz" -C "$destination" lit-server lit lit-tui INSTALL.md lit.service.in lit.socket
+              tar -czf "dist/$archive.tar.gz" -C "$destination" lit-server lit lit-tui lit-mcp INSTALL.md lit.service.in lit.socket
             else
-              tar -czf "dist/$archive.tar.gz" -C "$destination" lit-server lit lit-tui INSTALL.md
+              tar -czf "dist/$archive.tar.gz" -C "$destination" lit-server lit lit-tui lit-mcp INSTALL.md
             fi
           done
           (cd dist && sha256sum *.tar.gz *.zip > SHA256SUMS)
