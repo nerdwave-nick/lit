@@ -9,8 +9,8 @@ coding agents and human decisions from planning through verified implementation.
   records, research, prototypes, test evidence, and handoffs.
 - Coordinate work across repositories and agents with projects, issues, comments,
   explicit blockers, optional milestones, and expiring work claims.
-- Give humans an interactive terminal UI and agents a structured CLI, both using
-  the same tracker service.
+- Give humans an interactive terminal UI and agents a structured CLI and an MCP
+  server, all using the same tracker service.
 - Support discovery and recovery with literal/regex and ranked search, mutation
   history, uncertain-request reconciliation, database backups, and Markdown exports.
 
@@ -195,6 +195,36 @@ the service automatically. Outside a terminal, bare `lit` exits 2 with
 Use executable `--help` for the installed version's command syntax. See
 [CLI help and shell completion](docs/cli-help.md), [output formats](docs/cli-output.md),
 and [development checks](docs/development/testing.md) for further details.
+
+### MCP server
+
+Agents can also reach the tracker through `lit-mcp`, a stdio MCP server whose
+tools run the `lit` CLI. Install it next to `lit` and register it with each agent:
+
+```sh
+go install ./cmd/lit ./cmd/lit-mcp
+claude mcp add lit -- lit-mcp              # Claude Code
+codex mcp add lit -- lit-mcp --host codex  # Codex
+```
+
+Each lit command group is one tool (`issues`, `projects`, `milestones`, `comments`,
+`claims`, `session`, `search`, `grep`, …). A call names the subcommand and passes
+everything else as an ordered `args` list, one element per word and without shell
+quoting; `help: true` returns the command's `--help`. This call on the `issues` tool
+runs `lit issues list --state open --labels-any bug`:
+
+```json
+{"command": "list", "args": ["--state", "open", "--labels-any", "bug"]}
+```
+
+With the lit session hooks installed (`--scope user` or `--config-dir` above),
+calls run as the calling conversation's lit session through `lit workflow-session
+run`, with no configuration: Claude Code tells the server its session in
+`CLAUDE_CODE_SESSION_ID`, Codex sends it with each call. A subagent with a session
+of its own passes its runtime as `runtime_id`. Without a host (`--host none`),
+calls use `LIT_SESSION` and `LIT_ENDPOINT` like any `lit` command. Failures come
+back as tool errors carrying lit's own error. See [MCP server](docs/mcp.md) for the
+details.
 
 ## Upgrading from pre-SQLite versions
 

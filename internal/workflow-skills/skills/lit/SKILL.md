@@ -9,7 +9,9 @@ Use explicit `lit` CLI subcommands for agent tracker work.
 The client executable is `lit`; the server executable is `lit-server`.
 Connections do not start the server.
 
-Use `lit --help` for command syntax. Read
+Use `lit --help` for command syntax. When the host offers the lit MCP tools
+(`lit-mcp`), they run these same commands; see
+[host setup](references/hosts.md#mcp-tools) for how they select the session. Read
 repository conventions in `docs/agents/issue-tracker.md`, resolving paths against
 that repository. Read and mutate tracker records through `lit`; local files do
 not establish tracker state or ownership.

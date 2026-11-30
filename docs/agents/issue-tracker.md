@@ -2,8 +2,9 @@
 
 Use `lit` to coordinate projects, issues, and work claims with a tracker selected
 for the current task. Follow the installed `lit` skill and executable help for
-connection and command syntax. Do not infer a live endpoint, project, or session
-from this source checkout.
+connection and command syntax. Agents may use the same commands through the
+`lit-mcp` MCP tools ([MCP server](../mcp.md)). Do not infer a live endpoint,
+project, or session from this source checkout.
 
 See [installation](../installation.md) for service setup and client connections,
 [CLI help](../cli-help.md) for command usage, and

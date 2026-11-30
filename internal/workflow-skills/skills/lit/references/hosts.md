@@ -94,6 +94,28 @@ Resume in another
 checkout retains the same logical client and server project. Hooks may call these
 commands but are optional; no child export into a parent shell is required.
 
+## MCP tools
+
+A host may offer lit as MCP tools served by `lit-mcp`, one tool per command group
+(`issues`, `projects`, `claims`, `session`, `search`, …). They run the installed
+CLI, so the commands, flags, errors and exit statuses above apply unchanged. Name
+the subcommand in `command` and pass the remaining words in `args`, in command-line
+order and without shell quoting; `help: true` returns the command's help.
+
+When the server knows the host (always under Claude Code, `--host codex` for
+Codex), each call runs through `workflow-session run` as the calling runtime: the
+conversation whose session-start hook ran `fresh`. The rules for `run` apply:
+output is JSON, and `--session`, `--endpoint`, `--format` and `connect` are refused.
+If the runtime has no association yet, run `fresh` with the CLI first. A subagent
+needing its own session registers with `subagent` and passes its runtime ID as
+`runtime_id` on every call; without it, a Claude subagent's calls run as the
+parent's session. Without a host, the tools use the server's `LIT_SESSION`, so
+pass `--session NAME` in `args` as on the command line. `--content-file -` and
+`--file -` have no standard input through the tools; pass content with
+`--content` or a file path.
+
+## Adoption, state and recovery
+
 Without `--project`, `fresh` performs validated adoption of the project the user
 remembered for the current checkout and reports how the project was chosen in the
 record's `project_selection`; with `--project` it uses that project and leaves the
